@@ -89,11 +89,14 @@ p{margin:0 0 1.1em}
 .aisatsu h2{border-bottom-color:rgba(31,43,69,.25)}
 .aisatsu h2::after{background:#1f2b45}
 .aisatsu .poster{margin:24px -26px -50px;padding-top:90px;background:linear-gradient(#eee9e1,#d5cdbd 90px)}
-.aisatsu .poster img{display:block;width:100%;height:auto;
+.aisatsu .slides{position:relative;aspect-ratio:800/1132;overflow:hidden;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
   -webkit-mask-composite:source-in;
           mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
           mask-composite:intersect}
+.aisatsu .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .8s ease-in-out}
+.aisatsu .slides img.on{transform:none}
+.aisatsu .slides img.out{transform:translateX(-100%)}
 .aisatsu .body{font-size:15.5px;line-height:2.25}
 .sign{margin-top:26px;text-align:right;font-size:13.5px;letter-spacing:.12em;color:var(--sumi-soft)}
 .sign strong{display:block;font-size:17px;letter-spacing:.2em;color:var(--sumi);font-weight:400;margin-top:4px}
@@ -210,7 +213,12 @@ footer{padding:20px 26px 32px;text-align:center;font-size:11px;color:#a89e92;let
       <p class="sign">料理いしみね<strong>石嶺 誠</strong></p>
     </div>
 
-    <figure class="poster"><img src="ishimine_warai.jpg" alt="石嶺 誠　笑いは、俺の哲学。一年間ありがとうございました。" loading="lazy"></figure>
+    <figure class="poster"><div class="slides">
+      <img class="on" src="ishimine_warai.jpg" alt="石嶺 誠　笑いは、俺の哲学。一年間ありがとうございました。" width="800" height="1132" loading="lazy">
+      <img src="ishimine_poster.jpg" alt="石嶺 誠　料理も、人生も、今日がいちばん若い。" width="800" height="1132" loading="lazy">
+      <img src="ishimine_youchien.jpg" alt="幼稚園児の格好をした大将" width="800" height="1132" loading="lazy">
+      <img src="ishimine_kanpai.jpg" alt="店で笑い合う大将と友人" width="800" height="1132" loading="lazy">
+    </div></figure>
   </section>
 
   <!-- ===== 見取り図 ===== -->
@@ -295,6 +303,19 @@ footer{padding:20px 26px 32px;text-align:center;font-size:11px;color:#a89e92;let
 </div>
 
 <script>
+/* 大将よりの写真：4秒ごとに横へスライド */
+(function(){
+  var imgs=document.querySelectorAll('.aisatsu .slides img'); if(imgs.length<2) return;
+  var i=0;
+  setInterval(function(){
+    var cur=imgs[i], nx=imgs[(i+1)%imgs.length];
+    imgs.forEach(function(el){ if(el!==cur&&el!==nx){ el.style.transition='none'; el.classList.remove('on','out'); } });
+    nx.style.transition='none'; nx.classList.remove('out'); void nx.offsetWidth; nx.style.transition='';
+    cur.style.transition='';
+    cur.classList.remove('on'); cur.classList.add('out'); nx.classList.add('on');
+    i=(i+1)%imgs.length;
+  },4000);
+})();
 /* =========================================================
    お品書きデータ ― ここだけ直せば図・解説の両方が変わります
    tier : 段の見出し / note: 小見出し / cols: 列数(3 or 4)
