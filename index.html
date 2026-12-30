@@ -88,15 +88,16 @@ p{margin:0 0 1.1em}
 .aisatsu .sign{color:#4a5670}
 .aisatsu h2{border-bottom-color:rgba(31,43,69,.25)}
 .aisatsu h2::after{background:#1f2b45}
-.aisatsu .poster{margin:24px -26px -50px;padding-top:90px;background:linear-gradient(#eee9e1,#d5cdbd 90px)}
-.aisatsu .slides{position:relative;aspect-ratio:800/1132;overflow:hidden;
+.posters{padding:0;background:linear-gradient(#fdfbf6,#d5cdbd 90px)}
+.posters .poster{margin:0;padding-top:70px}
+.posters .slides{position:relative;aspect-ratio:800/1132;overflow:hidden;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
   -webkit-mask-composite:source-in;
           mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);
           mask-composite:intersect}
-.aisatsu .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .8s ease-in-out}
-.aisatsu .slides img.on{transform:none}
-.aisatsu .slides img.out{transform:translateX(-100%)}
+.posters .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .8s ease-in-out}
+.posters .slides img.on{transform:none}
+.posters .slides img.out{transform:translateX(-100%)}
 .aisatsu .body{font-size:15.5px;line-height:2.25}
 .sign{margin-top:26px;text-align:right;font-size:13.5px;letter-spacing:.12em;color:var(--sumi-soft)}
 .sign strong{display:block;font-size:17px;letter-spacing:.2em;color:var(--sumi);font-weight:400;margin-top:4px}
@@ -113,6 +114,8 @@ p{margin:0 0 1.1em}
 .card .chev{flex:none;color:var(--ai-pale);font-size:10.5px;transition:transform .2s;font-family:system-ui,sans-serif}
 .card[open] .chev{transform:rotate(90deg)}
 .card .inner{padding:0 18px 17px 55px}
+.card.plain{display:flex;align-items:center;gap:12px;padding:15px 18px}
+.card .gu{margin:0 0 10px;font-size:14px;line-height:1.9;color:var(--sumi-soft)}
 .wish{display:inline-block;font-size:11.5px;letter-spacing:.14em;color:var(--matsu);border:1px solid rgba(74,107,82,.32);padding:2px 10px;margin-bottom:11px;font-family:system-ui,sans-serif}
 .card .mean{margin:0;font-size:15px;line-height:2.05}
 .taisho{margin-top:13px;padding:11px 14px;background:#f6f1e6;border-left:2px solid var(--kincha);font-size:13.5px;line-height:1.95;color:var(--sumi-soft)}
@@ -189,23 +192,13 @@ footer{padding:20px 26px 32px;text-align:center;font-size:11px;color:#a89e92;let
       <p class="sign">料理いしみね<strong>石嶺 誠</strong></p>
     </div>
 
-    <figure class="poster"><div class="slides">
-      <img class="on" src="ishimine_warai.jpg" alt="石嶺 誠　笑いは、俺の哲学。一年間ありがとうございました。" width="800" height="1132" loading="lazy">
-      <img src="ishimine_poster.jpg" alt="石嶺 誠　料理も、人生も、今日がいちばん若い。" width="800" height="1132" loading="lazy">
-      <img src="ishimine_youchien.jpg" alt="幼稚園児の格好をした大将" width="800" height="1132" loading="lazy">
-      <img src="ishimine_kanpai.jpg" alt="店で笑い合う大将と友人" width="800" height="1132" loading="lazy">
-    </div></figure>
   </section>
 
   <!-- ===== お品書き ===== -->
   <section>
     <p class="eyebrow">MENU</p>
     <h2>お品書き</h2>
-    <div class="todo">
-      <b>▼ 品目は定番おせちのたたき台です</b><br>
-      今年のお品書きが決まりましたら差し替えます。HTML末尾の <code>OSECHI</code> 一か所を直すと、お品書きが変わります。
-    </div>
-    <p class="hint" style="margin:0 0 14px">品名をおすと、込めた願いが開きます。</p>
+    <p class="hint" style="margin:0 0 14px">お野菜の炊き合わせは、おすと中身が開きます。</p>
     <div id="cards"></div>
   </section>
 
@@ -263,13 +256,23 @@ footer{padding:20px 26px 32px;text-align:center;font-size:11px;color:#a89e92;let
     <p class="thanks">本年もよろしくお願いします</p>
   </section>
 
+  <!-- ===== 写真（4秒ごとにスライド） ===== -->
+  <section class="posters">
+    <figure class="poster"><div class="slides">
+      <img class="on" src="ishimine_warai.jpg" alt="石嶺 誠　笑いは、俺の哲学。一年間ありがとうございました。" width="800" height="1132" loading="lazy">
+      <img src="ishimine_poster.jpg" alt="石嶺 誠　料理も、人生も、今日がいちばん若い。" width="800" height="1132" loading="lazy">
+      <img src="ishimine_youchien.jpg" alt="幼稚園児の格好をした大将" width="800" height="1132" loading="lazy">
+      <img src="ishimine_kanpai.jpg" alt="店で笑い合う大将と友人" width="800" height="1132" loading="lazy">
+    </div></figure>
+  </section>
+
   <footer>料理いしみね／おせちのお品書き（見本）</footer>
 </div>
 
 <script>
 /* 大将よりの写真：4秒ごとに横へスライド */
 (function(){
-  var imgs=document.querySelectorAll('.aisatsu .slides img'); if(imgs.length<2) return;
+  var imgs=document.querySelectorAll('.posters .slides img'); if(imgs.length<2) return;
   var i=0;
   setInterval(function(){
     var cur=imgs[i], nx=imgs[(i+1)%imgs.length];
@@ -282,48 +285,54 @@ footer{padding:20px 26px 32px;text-align:center;font-size:11px;color:#a89e92;let
 })();
 /* =========================================================
    お品書きデータ ― ここだけ直せばお品書きが変わります（上から順に並ぶ）
-   name 品名 / kana 読み / wish 願いの一言 / mean 由来
-   taisho 大将のひとこと（空なら案内文）
+   name 品名 / gu 中身（任意） / mean 説明（任意。あればおすと開く）
    ========================================================= */
-/* 保留中（大将に確認後、戻すか削除）
-      {name:"菊花かぶ", kana:"きっかかぶ", wish:"無病息災", mean:"菊は邪気を払い、長寿を願う花。蕪を菊の形に飾り切りして添えます。", taisho:""}
-      */
 const OSECHI = [
-  {name:"黒豆", kana:"くろまめ", wish:"まめに暮らす", mean:"まめに働き、まめに健やかに。しわが寄るまで長生きするようにと、あえてしわを寄せて炊く炊き方もあります。", taisho:""},
-  {name:"数の子", kana:"かずのこ", wish:"子孫繁栄", mean:"卵の数が多いことから、子や孫に恵まれ家が続くようにという願い。親の鰊に「二親」を重ねる見方もあります。", taisho:""},
-  {name:"田作り", kana:"たづくり", wish:"豊作", mean:"小魚を田の肥料にした昔にちなみ、実りの多い年になるようにと願う一品。「ごまめ」とも呼ばれます。", taisho:""},
-  {name:"伊達巻", kana:"だてまき", wish:"学び", mean:"巻いた形が巻物に似ているので、知識が増えるようにという願い。華やかな姿から伊達者の名がついたと言われます。", taisho:""},
-  {name:"栗きんとん", kana:"くりきんとん", wish:"金運", mean:"黄金色の見た目を「金団」と書き、財に恵まれるように。栗は昔から「勝ち栗」として縁起の良いものです。", taisho:""},
-  {name:"昆布巻", kana:"こぶまき", wish:"よろこぶ", mean:"「よろこぶ」の語に重ねて。巻いた形は結び目のように、人と人の縁がつながることを表します。", taisho:""},
-  {name:"たたき牛蒡", kana:"たたきごぼう", wish:"地に根を張る", mean:"深く根を張る牛蒡にあやかって、家が土地に根づくように。たたいて開く形は開運を表します。", taisho:""},
-  {name:"紅白なます", kana:"こうはくなます", wish:"平安", mean:"大根と人参の紅白は、祝いの水引を表します。さっぱりした酸味が、重い味の箸休めになります。", taisho:""},
-  {name:"酢蓮", kana:"すばす", wish:"見通し", mean:"穴があいた蓮根は、先の見通しがきくように。泥の中から清らかな花を咲かせる姿も尊ばれます。", taisho:""},
-  {name:"お煮しめ", kana:"おにしめ", wish:"家族が一つに",
-       mean:"一つの鍋で多くの素材を煮ることから、家族が仲よく結ばれるようにという願いを込めた一品です。里芋は子芋がたくさんつくので子孫繁栄、くわいは大きな芽が出るので出世、蓮根は見通しのよさ、牛蒡は根を張ること、人参の赤はめでたさ。五つの願いが一皿に重なっています。",
-       taisho:""},
-  {name:"海老", kana:"えび", wish:"長寿", mean:"腰が曲がるまで長生きするように。脱皮をくり返して育つことから、新しくなり続ける姿にも重ねます。", taisho:""},
-  {name:"鯛", kana:"たい", wish:"めでたい", mean:"「めでたい」の語に重ねた祝いの魚。頭から尾まで全きことを尊びます。", taisho:""},
-  {name:"鰤の照焼", kana:"ぶりのてりやき", wish:"出世", mean:"成長につれて名が変わる出世魚。立場が上がり、望みが通るようにという願いを込めます。", taisho:""},
-  {name:"紅白かまぼこ", kana:"こうはくかまぼこ", wish:"日の出", mean:"半円の形は初日の出。赤はめでたさと魔除け、白は清らかさを表します。", taisho:""}
+  {name:"子持ちあゆ"},
+  {name:"車海老生姜煮"},
+  {name:"銀宝西京焼"},
+  {name:"ふきの山椒煮"},
+  {name:"つぶ貝うま煮"},
+  {name:"たこやわらか煮"},
+  {name:"わかさぎ南蛮漬"},
+  {name:"いくら醤油漬"},
+  {name:"子持ち昆布"},
+  {name:"あん肝ポン酢"},
+  {name:"島豆腐味噌漬"},
+  {name:"むすびかまぼこ"},
+  {name:"出汁巻玉子"},
+  {name:"黒豆"},
+  {name:"お野菜の炊き合わせ",
+   gu:"里芋・冬子（どんこ椎茸）・南瓜・蕪・茄子のオランダ煮・くわい・蓮根・こんにゃく・筍の土佐煮",
+   mean:"素材それぞれ火の入り方が違うので、一つずつ別々に炊いてから合わせています。里芋は子芋がたくさんつくので子孫繁栄、くわいは大きな芽が出るので出世、蓮根は穴から先が見えるので見通しのよい一年に。いくつもの願いが、ひと皿に重なっています。"},
+  {name:"栗の甘露煮"},
+  {name:"合鴨ロース煮"},
+  {name:"きんかんみつ煮"},
+  {name:"紅白ボウル"},
+  {name:"菜の花"},
+  {name:"梅人参"}
 ];
 
 /* ---- 描画 ---- */
 (function(){
   const cards = document.getElementById('cards');
   OSECHI.forEach((it,i)=>{
-    const card = document.createElement('details');
-    card.className = 'card';
-    card.innerHTML =
-      `<summary>
-         <span class="num">${i+1}</span>
-         <span class="name">${it.name}<span>${it.kana||''}</span></span>
-         <span class="chev">▶</span>
-       </summary>
-       <div class="inner">
-         ${it.wish ? `<span class="wish">${it.wish}</span>` : ''}
-         <p class="mean">${it.mean}</p>
-         <div class="taisho"><b>大将のひとこと</b>${it.taisho || '（任意・二十字ほど。入れない品があっても構いません）'}</div>
-       </div>`;
+    const head = `<span class="num">${i+1}</span><span class="name">${it.name}</span>`;
+    let card;
+    if(it.mean){
+      card = document.createElement('details');
+      card.className = 'card';
+      card.innerHTML =
+        `<summary>${head}<span class="chev">▶</span></summary>
+         <div class="inner">
+           ${it.gu ? `<p class="gu">${it.gu}</p>` : ''}
+           <p class="mean">${it.mean}</p>
+         </div>`;
+    }else{
+      card = document.createElement('div');
+      card.className = 'card plain';
+      card.innerHTML = head;
+    }
     cards.appendChild(card);
   });
 })();
